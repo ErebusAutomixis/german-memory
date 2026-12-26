@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS vocabulary_cards (
  UNIQUE(lesson_day,word,kind));
 """
 TASKS=[
-(4,"Textbook: Unit 3 (tun deferred)","textbook","completed"),
+(4,"Textbook: Unit 3 (grading pending; tun deferred)","textbook","pending"),
 (4,"Anki: add five suggested nouns","anki","pending"),
 (4,"Anki: review due cards","anki","pending"),
 (4,"Listening V2: assessment","listening","pending"),

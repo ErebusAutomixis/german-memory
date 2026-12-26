@@ -3,25 +3,25 @@ type: dashboard
 target_a1: 2027-02-28
 target_a2: 2027-05-23
 minutes_daily: 60
-snapshot_date: 2026-12-07
+snapshot_date: 2026-12-26
 sqlite_synced: false
 ---
 # German learning dashboard
 
-> **Chat-verified Day 2 snapshot only.** The authoritative scores are in local SQLite. This Git commit does not update `data/german.sqlite3`; run `german-memory status` for current database totals after locally recording the verified results.
+> **Chat-verified checkpoint snapshot through Day 4; NOT SQLite-synchronized.** Authoritative scores are in local `data/german.sqlite3`. Reconcile with `german-memory status` and record verified tests locally before treating these Markdown numbers as database state.
 
 | Skill | A1 checkpoint points | Verified checkpoints |
 |---|---:|---|
-| Reading | 20% | R1, R2 |
-| Comprehension | 10% | C1 |
-| Pronunciation | 10% | P1 (written sound recognition; not evaluated speech) |
-| Writing | 10% | W1 (W2 still open) |
-| **Overall average** | **12.5%** | |
+| Reading | 30% | R1, R2, R3 |
+| Comprehension | 20% | C1, C2 (written text, not listening) |
+| Pronunciation recognition | 10% | P1 (written sound recognition; not audio-verified speaking) |
+| Writing | 40% | W1, W2, W3, W4 |
+| **Overall average** | **25%** | 10 of 40 checkpoints |
 
-Day 2: warm-up 4/5; grammar practice 4/5; reading R2 4/5 passed; additional textbook-style practice 5/5; pronunciation recognition P1 5/5 passed; writing W2 not passed; Anki not completed. No new comprehension checkpoint. Streak: 2 lesson days reported completed.
+Most recent: [[Day-004]] (möchten; C2 5/5, W4 4/5). Previous: [[Day-003]] (haben; R3 4/5, W3 4/5); [[Day-002]] (W2 passed in a later retest, superseding original open state); [[Day-001]].
 
-Last session: [[Day-002]] · Prior: [[Day-001]] · Upcoming session template: [[Day-002-template]]
+Outstanding Day 4 items: Anki addition/review not confirmed; listening V2 assessment pending; reading R4 pending; tun intentionally deferred; textbook grading partially provisional. Speaking practice completed on Dec 26 without a formal checkpoint. No claim of a consecutive-day streak.
 
-Connected topics: [[Sein]], [[Regular-Praesens]], [[Capitalization]], [[Verb-Endings]], [[Week-01]].
+Connected topics: [[Learning-Plan]], [[Reading]], [[Comprehension]], [[Writing]], [[Pronunciation]], [[Week-01]].
 
-Learning policy: [[Learning-Plan]]
+Policy: ten checkpoints/skill/level; >=80% and >=5 scored items; no double counting; written recognition is not audio-verified pronunciation.

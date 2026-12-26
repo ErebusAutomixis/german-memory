@@ -1,8 +1,10 @@
 # Writing checkpoints
 
-A1 W1: PASSED (4/5 on basic *sein* structure), Day 1. Capitalization needs work.
-A1 W2: OPEN (Day 2). The initial writing attempt was 0/5 fully correct; retest still failed due to noun/sentence capitalization, spelling, and `sie` vs `ihr`, despite 4/5 verb forms being correct.
-A1 W3–W10: OPEN.
+A1 W1: PASSED, Day 1 (4/5).
+A1 W2: PASSED after subsequent retests/corrections, Day 2 follow-up (4/5 fully correct).
+A1 W3: PASSED, Day 3 (4/5; correction: "i habe" -> "Ich habe").
+A1 W4: PASSED, Day 4 final five-item retest (4/5). Initial attempt failed and targeted repair was practice only. Remaining issue: *ihr möchtet* versus *sie möchten*, and plural *E-Mails*.
+A1 W5-W10: open.
 
-Practice next: short regular Präsens sentences; capitalize sentence beginnings and nouns. See [[Day-001]], [[Day-002]], [[Capitalization]].
-**SQLite is authoritative; this note does not update the DB.**
+No duplicate credit for retests. Chat-verified only; SQLite not updated.
+See [[Day-003]], [[Day-004]], [[Dashboard]].

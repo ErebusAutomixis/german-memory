@@ -61,7 +61,7 @@ TASKS = [
     (4, "möchten grammar practice and W4", "grammar", "completed"),
     (4, "Comprehension checkpoint C2", "comprehension", "completed"),
     (4, "Writing checkpoint W4", "writing", "completed"),
-    (4, "Textbook Unit 3 (final grading pending)", "textbook", "pending"),
+    (4, "Textbook: Unit 3 (grading pending; tun deferred)", "textbook", "pending"),
     (4, "Listening video V2: assessment", "listening", "pending"),
     (4, "Speaking: weekend plans", "speaking", "completed"),
     (4, "Reading checkpoint R4", "reading", "pending"),

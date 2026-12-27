@@ -20,3 +20,16 @@ python web/server.py --db /absolute/path/to/data/german.sqlite3
 On first use, the program idempotently creates the additional task/vocabulary tables and seeds verified Day 1 only if there are no Day 1 records. Suggested vocabulary is *not* labeled learned. Day 3/4 chat outcomes stored only in Obsidian notes are not silently imported into SQLite. The dashboard can therefore initially show 7.5% instead of the conversation-derived 25%. Import/reconcile the chat evidence explicitly later.
 
 Security: binds only to 127.0.0.1. Do not expose this unauthenticated server publicly or deploy it directly to Vercel. Turso migration and auth are separate later phases.
+
+
+## Recover verified Day 1-4 lesson history
+
+The existing local SQLite database might contain only Day 1 because earlier lesson records were stored as Markdown in `vault/`. The initial dashboard cannot infer those rows automatically. The backed-up, explicit import restores the historical course content, vocabulary suggestions, tasks, passed checkpoints and scored exercises **without overwriting existing rows**.
+
+1. Stop the local server.
+2. Review the import before writing: `python web/import_history.py` (dry run; no changes).
+3. Run `python web/import_history.py --apply` to create a timestamped backup and import the checked learning records.
+4. Restart with `python web/server.py` and refresh Courses and Progress.
+5. Check `python -m german_memory.cli status --json` for the real SQLite progress. Expect 25% only if your existing records have no incompatible or additional results.
+
+The imported `lesson_materials` table stores grammar/lesson recaps with source labels; `lesson_tasks` stores completion status; `vocabulary_cards` holds words in `suggested` status unless you separately mark them added or reviewed. A Day 4 textbook answer whose grade remains provisional is not imported as a passing assessment. The import is idempotent and can be repeated after an additional backup. SQLite is the only database in this version. No Turso, no Vercel.

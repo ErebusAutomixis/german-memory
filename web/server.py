@@ -47,11 +47,12 @@ def snapshot(path):
   for t in tests:t["passed"]=passes(t["skill"],t["checkpoint"],t["correct"],t["total"],bool(t["has_audio"]))
   tasks=[dict(x) for x in c.execute("SELECT * FROM lesson_tasks ORDER BY day DESC,id")]
   words=[dict(x) for x in c.execute("SELECT * FROM vocabulary_cards ORDER BY lesson_day DESC,id")]
-  return {"a1":progress(c,"A1"),"a2":progress(c,"A2"),
+  materials=[dict(x) for x in c.execute("SELECT * FROM lesson_materials ORDER BY day,id")] if c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='lesson_materials'").fetchone() else []
+  return {"materials":materials,"a1":progress(c,"A1"),"a2":progress(c,"A2"),
           "sessions":sessions,"tests":tests,"tasks":tasks,"vocabulary":words,
           "current_day":max([s["day"] for s in sessions]+[x["day"] for x in tasks],default=1),
           "targets":{"A1":"2027-02-28","A2":"2027-05-23"},
-          "notice":"Only locally recorded checkpoint tests count toward progress. Chat-only 25% was not imported."}
+          "notice":"Scores are calculated from local SQLite, not Markdown. Run python web/import_history.py --apply to import backed-up, verified Days 1-4."}
 class Handler(BaseHTTPRequestHandler):
  db_path=None
  def send_json(self,code,body):

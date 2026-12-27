@@ -52,7 +52,7 @@ TASKS = [
     (2, "Reading checkpoint R2", "reading", "completed"),
     (2, "Writing checkpoint W2 (later passed)", "writing", "completed"),
     (2, "Pronunciation P1 written recognition", "pronunciation", "completed"),
-    (2, "Anki review (Day 2 notes: not completed)", "anki", "pending"),
+    (2, "Anki review (later self-reported completed)", "anki", "completed"),
     (3, "haben grammar practice 5/5", "grammar", "completed"),
     (3, "Reading checkpoint R3", "reading", "completed"),
     (3, "Writing checkpoint W3", "writing", "completed"),

@@ -3,25 +3,25 @@ type: dashboard
 target_a1: 2027-02-28
 target_a2: 2027-05-23
 minutes_daily: 60
-snapshot_date: 2026-12-26
+snapshot_date: 2026-12-28
 sqlite_synced: false
 ---
 # German learning dashboard
 
-> **Chat-verified checkpoint snapshot through Day 4; NOT SQLite-synchronized.** Authoritative scores are in local `data/german.sqlite3`. Reconcile with `german-memory status` and record verified tests locally before treating these Markdown numbers as database state.
+> **Chat-verified checkpoint snapshot through Day 5; not automatically synchronized to local SQLite.** SQLite in `data/german.sqlite3` is the authoritative runtime source. To reconcile, run the explicit backed-up import scripts locally. This Git commit does not sync the private local database.
 
 | Skill | A1 checkpoint points | Verified checkpoints |
 |---|---:|---|
-| Reading | 30% | R1, R2, R3 |
-| Comprehension | 20% | C1, C2 (written text, not listening) |
-| Pronunciation recognition | 10% | P1 (written sound recognition; not audio-verified speaking) |
-| Writing | 40% | W1, W2, W3, W4 |
-| **Overall average** | **25%** | 10 of 40 checkpoints |
+| Reading | 50% | R1, R2, R3, R4, R5 |
+| Comprehension | 20% | C1, C2 (written-text comprehension, not audio) |
+| Pronunciation recognition | 10% | P1 (written sound recognition, not audio production) |
+| Writing | 50% | W1, W2, W3, W4, W5 |
+| **Overall average** | **32.5%** | **13 of 40 checkpoint slots** |
 
-Most recent: [[Day-004]] (möchten; C2 5/5, W4 4/5). Previous: [[Day-003]] (haben; R3 4/5, W3 4/5); [[Day-002]] (W2 passed in a later retest, superseding original open state); [[Day-001]].
+Day 5: [[Day-005]]; grammar G5 and G5-B 5/5 practice only; R5 4/5 passed; W5 4/5 passed after corrections; guided listening completed without scored checkpoint. Day 5 Anki unconfirmed; session not formally closed.
 
-Outstanding Day 4 items: Anki addition/review not confirmed; listening V2 assessment pending; reading R4 pending; tun intentionally deferred; textbook grading partially provisional. Speaking practice completed on Dec 26 without a formal checkpoint. No claim of a consecutive-day streak.
+Day 4: [[Day-004]]; R4 4/5 passed; Anki five new nouns and due reviews self-reported completed; guided listening self-reported complete. Textbook exercise 5/8 final corrections and pronunciation repetitions not confirmed; *tun* intentionally deferred.
 
-Connected topics: [[Learning-Plan]], [[Reading]], [[Comprehension]], [[Writing]], [[Pronunciation]], [[Week-01]].
+Policy: at least five independently scored items with >=80% to pass, each checkpoint only once. Pronunciation audio-production checkpoints need actual audio. Do not infer a daily streak or proficiency level from completion percentage.
 
-Policy: ten checkpoints/skill/level; >=80% and >=5 scored items; no double counting; written recognition is not audio-verified pronunciation.
+Connected: [[Learning-Plan]], [[Reading]], [[Comprehension]], [[Writing]], [[Pronunciation]].

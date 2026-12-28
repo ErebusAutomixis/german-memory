@@ -1,10 +1,11 @@
 # Writing checkpoints
 
-A1 W1: PASSED, Day 1 (4/5).
-A1 W2: PASSED after subsequent retests/corrections, Day 2 follow-up (4/5 fully correct).
-A1 W3: PASSED, Day 3 (4/5; correction: "i habe" -> "Ich habe").
-A1 W4: PASSED, Day 4 final five-item retest (4/5). Initial attempt failed and targeted repair was practice only. Remaining issue: *ihr möchtet* versus *sie möchten*, and plural *E-Mails*.
-A1 W5-W10: open.
+- A1 W1: PASSED (4/5), Day 1.
+- A1 W2: PASSED (4/5) after later retests, Day 2.
+- A1 W3: PASSED (4/5), Day 3.
+- A1 W4: PASSED (4/5) after retest, Day 4; *Sie möchten* vs *Ihr möchtet*.
+- A1 W5: PASSED (4/5), Day 5, after vocabulary-completion follow-up. Five definite-article sentences: original 1/2/5 accepted; revised 4 *die Kinder lernen Deutsch* accepted with capitalization note; revised 3 *Das Buch is interessant* incorrect (*ist* required). Vocabulary placeholders in original draft were not penalized before follow-up.
+- A1 W6-W10: open.
 
-No duplicate credit for retests. Chat-verified only; SQLite not updated.
-See [[Day-003]], [[Day-004]], [[Dashboard]].
+No double credit for repeated answers. Chat-verified, not yet imported into local SQLite.
+See [[Day-004]], [[Day-005]], [[Dashboard]].

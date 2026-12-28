@@ -1,7 +1,7 @@
 """Explicit, non-destructive import of independently verified Day 4/5 progress.
 
 Requires the historical import first: python web/import_history.py --apply.
-Does not assume Anki or textbook work that the learner has not confirmed.
+Day 5 Anki due review confirmed by learner on 2026-12-28; Day 4 textbook and pronunciation remain unconfirmed.
 Local SQLite remains authoritative and a timestamped backup is made on --apply.
 """
 from __future__ import annotations
@@ -30,7 +30,7 @@ TASKS = [
     (5, "Reading checkpoint R5 4/5", "reading", "completed"),
     (5, "Writing checkpoint W5 4/5 after revision", "writing", "completed"),
     (5, "Listening: guided workplace dialogue (hard; subtitles after listening)", "listening", "completed"),
-    (5, "Anki: due reviews (completion unconfirmed)", "anki", "pending"),
+    (5, "Anki: due reviews (confirmed by learner)", "anki", "completed"),
 ]
 VOCAB = [
     (5, "Arzt", "der", "Ärzte", "doctor", "noun"),
@@ -60,7 +60,7 @@ MATERIALS = [
      "Learner recognized Ich kann heute leider nicht; Ich bin krank; Arzt; Krankmeldung; Gute Besserung. Interpreted workplace sickness notice after subtitles; difficulty hard. No independent audio grading.",
      "Learner Day 5 report"),
     (5, "anki", "Day 5 Anki status",
-     "New vocabulary suggestions are not proof of actual deck additions. Due-review completion has not been confirmed.",
+     "Due-review completion self-reported by learner on 2026-12-28. New vocabulary suggestions are not proof of actual deck additions.",
      "Chat Day 5"),
 ]
 
@@ -88,8 +88,24 @@ def run(db: Path, apply: bool = False):
     with connect(db) as conn:
         with conn:
             conn.execute("INSERT OR IGNORE INTO sessions(day,session_date,topic,status,notes) "
-                         "VALUES(5,'2026-12-28','der/die/das','in_progress',"
-                         "'G5/G5-B 5/5 practice; R5/W5 4/5 passed; guided listening completed; Anki unconfirmed')")
+                         "VALUES(5,'2026-12-28','der/die/das','completed',"
+                         "'G5/G5-B 5/5 practice; R5/W5 4/5 passed; guided listening completed; Anki review self-reported completed')")
+            conn.execute(
+                "UPDATE sessions SET status='completed' WHERE day=5 AND status='in_progress'"
+            )
+            # Reconcile a prior import that recorded Anki as unconfirmed.
+            conn.execute(
+                "UPDATE OR IGNORE lesson_tasks SET "
+                "title='Anki: due reviews (confirmed by learner)', status='completed' "
+                "WHERE day=5 AND title='Anki: due reviews (completion unconfirmed)'"
+            )
+            conn.execute(
+                "UPDATE lesson_materials SET content=? "
+                "WHERE day=5 AND category='anki' AND title='Day 5 Anki status' "
+                "AND content LIKE '%not been confirmed%'",
+                ("Due-review completion self-reported by learner on 2026-12-28. "
+                 "New vocabulary suggestions are not proof of actual deck additions.",)
+            )
             for entry in CHECKPOINTS:
                 skill, level, number, correct, total, audio, tested, note = entry
                 existing = conn.execute(
@@ -103,6 +119,11 @@ def run(db: Path, apply: bool = False):
             for day, title, category, status in TASKS:
                 conn.execute("INSERT OR IGNORE INTO lesson_tasks(day,title,category,status) VALUES(?,?,?,?)",
                              (day, title, category, status))
+            conn.execute(
+                "UPDATE lesson_tasks SET status='completed' "
+                "WHERE day=5 AND title='Anki: due reviews (confirmed by learner)' "
+                "AND status='pending'"
+            )
             # Update ONLY verified formerly pending Day 4 task statuses.
             for title in ("Reading checkpoint R4", "Anki: add five suggested nouns",
                           "Anki: review due cards"):

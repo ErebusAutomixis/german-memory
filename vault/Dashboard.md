@@ -18,7 +18,7 @@ sqlite_synced: false
 | Writing | 50% | W1, W2, W3, W4, W5 |
 | **Overall average** | **32.5%** | **13 of 40 checkpoint slots** |
 
-Day 5: [[Day-005]]; grammar G5 and G5-B 5/5 practice only; R5 4/5 passed; W5 4/5 passed after corrections; guided listening completed without scored checkpoint. Day 5 Anki unconfirmed; session not formally closed.
+Day 5: [[Day-005]]; grammar G5 and G5-B 5/5 practice only; R5 4/5 passed; W5 4/5 passed after corrections; guided listening completed without scored checkpoint. Day 5 Anki due review self-reported completed on 2026-12-28; Day 5 lesson formally completed. Suggested vocabulary is not claimed to have been added to the external Anki deck.
 
 Day 4: [[Day-004]]; R4 4/5 passed; Anki five new nouns and due reviews self-reported completed; guided listening self-reported complete. Textbook exercise 5/8 final corrections and pronunciation repetitions not confirmed; *tun* intentionally deferred.
 

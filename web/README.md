@@ -33,3 +33,10 @@ The existing local SQLite database might contain only Day 1 because earlier less
 5. Check `python -m german_memory.cli status --json` for the real SQLite progress. Expect 25% only if your existing records have no incompatible or additional results.
 
 The imported `lesson_materials` table stores grammar/lesson recaps with source labels; `lesson_tasks` stores completion status; `vocabulary_cards` holds words in `suggested` status unless you separately mark them added or reviewed. A Day 4 textbook answer whose grade remains provisional is not imported as a passing assessment. The import is idempotent and can be repeated after an additional backup. SQLite is the only database in this version. No Turso, no Vercel.
+
+
+## Weekly study calendar
+
+Open the **Calendar** tab to navigate weeks (Monday through Sunday), add dated tasks with a category and expected duration, and mark them planned/completed/skipped or delete them. The weekly view shows per-day scheduled minutes against the 60-minute study target and weekly totals. Calendar entries persist in a separate `calendar_tasks` SQLite table and are not invented for historical lessons. Checkpoint scores and lesson evidence are unaffected by calendar statuses. Dates follow the machine's local calendar; the app remains local-only.
+
+To update: `git pull origin dev`, restart `python web/server.py` (the additive table is created automatically). Test with `python -m unittest discover -s web -p "test_*.py" -v`.

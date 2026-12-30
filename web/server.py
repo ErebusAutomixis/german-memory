@@ -7,6 +7,7 @@ from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
 from german_memory.store import connect, progress, seed_day_one, passes
+from calendar_feature import CALENDAR_SCHEMA, calendar_tasks, apply_calendar_action
 WEB=Path(__file__).resolve().parent
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS lesson_tasks (
@@ -37,6 +38,7 @@ def initialize(path):
  with connect(path) as c:
   seed_day_one(c)
   c.executescript(SCHEMA)
+  c.executescript(CALENDAR_SCHEMA)
   c.executemany("INSERT OR IGNORE INTO lesson_tasks(day,title,category,status) VALUES(?,?,?,?)",TASKS)
   c.executemany("INSERT OR IGNORE INTO vocabulary_cards(lesson_day,word,article,plural,meaning,kind) VALUES(?,?,?,?,?,?)",WORDS)
   c.commit()
@@ -48,7 +50,8 @@ def snapshot(path):
   tasks=[dict(x) for x in c.execute("SELECT * FROM lesson_tasks ORDER BY day DESC,id")]
   words=[dict(x) for x in c.execute("SELECT * FROM vocabulary_cards ORDER BY lesson_day DESC,id")]
   materials=[dict(x) for x in c.execute("SELECT * FROM lesson_materials ORDER BY day,id")] if c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='lesson_materials'").fetchone() else []
-  return {"materials":materials,"a1":progress(c,"A1"),"a2":progress(c,"A2"),
+  scheduled=calendar_tasks(c)
+  return {"materials":materials,"calendar":scheduled,"a1":progress(c,"A1"),"a2":progress(c,"A2"),
           "sessions":sessions,"tests":tests,"tasks":tasks,"vocabulary":words,
           "current_day":max([s["day"] for s in sessions]+[x["day"] for x in tasks],default=1),
           "targets":{"A1":"2027-02-28","A2":"2027-05-23"},
@@ -70,11 +73,16 @@ class Handler(BaseHTTPRequestHandler):
   else:self.send_json(404,{"error":"Not found"})
  def do_POST(self):
   p=urlparse(self.path).path
-  if p not in ("/api/tasks","/api/vocabulary"):return self.send_json(404,{"error":"Not found"})
+  if p not in ("/api/tasks","/api/vocabulary","/api/calendar"):return self.send_json(404,{"error":"Not found"})
   try:
    length=int(self.headers.get("Content-Length","0"))
    if length<1 or length>4096:raise ValueError("Invalid request size")
    body=json.loads(self.rfile.read(length))
+   if p=="/api/calendar":
+    with connect(self.db_path) as c:
+     result=apply_calendar_action(c,body)
+     c.commit()
+    return self.send_json(200,result)
    rid,stat=body.get("id"),body.get("status")
    if type(rid) is not int or rid<=0:raise ValueError("Invalid record ID")
    if p=="/api/tasks":
@@ -88,6 +96,7 @@ class Handler(BaseHTTPRequestHandler):
    if n!=1:return self.send_json(404,{"error":"Record not found"})
    self.send_json(200,{"ok":True})
   except (ValueError,TypeError) as e:self.send_json(400,{"error":str(e)})
+  except LookupError as e:self.send_json(404,{"error":str(e)})
  def log_message(self,*args):pass
 def main():
  p=argparse.ArgumentParser()

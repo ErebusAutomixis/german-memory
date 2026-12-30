@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
 from german_memory.store import connect, progress, seed_day_one, passes
-from calendar_feature import CALENDAR_SCHEMA, calendar_tasks, apply_calendar_action
+from calendar_feature import CALENDAR_SCHEMA, calendar_tasks, backlog_tasks, apply_calendar_action
 WEB=Path(__file__).resolve().parent
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS lesson_tasks (
@@ -51,7 +51,7 @@ def snapshot(path):
   words=[dict(x) for x in c.execute("SELECT * FROM vocabulary_cards ORDER BY lesson_day DESC,id")]
   materials=[dict(x) for x in c.execute("SELECT * FROM lesson_materials ORDER BY day,id")] if c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='lesson_materials'").fetchone() else []
   scheduled=calendar_tasks(c)
-  return {"materials":materials,"calendar":scheduled,"a1":progress(c,"A1"),"a2":progress(c,"A2"),
+  return {"materials":materials,"calendar":scheduled,"backlog":backlog_tasks(c),"a1":progress(c,"A1"),"a2":progress(c,"A2"),
           "sessions":sessions,"tests":tests,"tasks":tasks,"vocabulary":words,
           "current_day":max([s["day"] for s in sessions]+[x["day"] for x in tasks],default=1),
           "targets":{"A1":"2027-02-28","A2":"2027-05-23"},

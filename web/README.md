@@ -40,3 +40,10 @@ The imported `lesson_materials` table stores grammar/lesson recaps with source l
 Open the **Calendar** tab to navigate weeks (Monday through Sunday), add dated tasks with a category and expected duration, and mark them planned/completed/skipped or delete them. The weekly view shows per-day scheduled minutes against the 60-minute study target and weekly totals. Calendar entries persist in a separate `calendar_tasks` SQLite table and are not invented for historical lessons. Checkpoint scores and lesson evidence are unaffected by calendar statuses. Dates follow the machine's local calendar; the app remains local-only.
 
 To update: `git pull origin dev`, restart `python web/server.py` (the additive table is created automatically). Test with `python -m unittest discover -s web -p "test_*.py" -v`.
+
+
+### Drag-and-drop task board
+
+The Calendar tab now includes a left **Task inbox**. Add unscheduled tasks there and drag them onto any day. Drag a scheduled card onto another day to reschedule it; drag it back into **Unscheduled** to return it to the inbox. The sidebar also shows pending lesson tasks as draggable suggestions: dropping one creates a dated planning copy, **not** a completed lesson activity or scored checkpoint. Tasks and planned minutes persist locally in a separate `study_backlog` table and the existing `calendar_tasks` table. No historical lessons or weekly assignments are silently synthesized.
+
+Mouse/trackpad drag-and-drop is supported. Touch accessibility and keyboard-based date assignment require further work. Existing direct scheduling and task status controls remain available.

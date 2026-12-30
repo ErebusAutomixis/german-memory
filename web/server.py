@@ -42,6 +42,13 @@ def initialize(path):
   c.executemany("INSERT OR IGNORE INTO lesson_tasks(day,title,category,status) VALUES(?,?,?,?)",TASKS)
   c.executemany("INSERT OR IGNORE INTO vocabulary_cards(lesson_day,word,article,plural,meaning,kind) VALUES(?,?,?,?,?,?)",WORDS)
   c.commit()
+def resolve_current_day(sessions, tasks):
+ # Follow the latest recorded learning day; unclosed earlier lessons do not
+ # prevent progression after a later day has been explicitly completed.
+ known=max([s["day"] for s in sessions]+[t["day"] for t in tasks],default=1)
+ latest=next((s for s in sessions if s["day"]==known),None)
+ return known+1 if latest and latest["status"]=="completed" else known
+
 def snapshot(path):
  with connect(path) as c:
   sessions=[dict(x) for x in c.execute("SELECT * FROM sessions ORDER BY day DESC")]
@@ -53,7 +60,7 @@ def snapshot(path):
   scheduled=calendar_tasks(c)
   return {"materials":materials,"calendar":scheduled,"backlog":backlog_tasks(c),"a1":progress(c,"A1"),"a2":progress(c,"A2"),
           "sessions":sessions,"tests":tests,"tasks":tasks,"vocabulary":words,
-          "current_day":max([s["day"] for s in sessions]+[x["day"] for x in tasks],default=1),
+          "current_day":resolve_current_day(sessions,tasks),
           "targets":{"A1":"2027-02-28","A2":"2027-05-23"},
           "notice":"Scores are calculated from local SQLite, not Markdown. Run python web/import_history.py --apply to import backed-up, verified Days 1-4."}
 class Handler(BaseHTTPRequestHandler):

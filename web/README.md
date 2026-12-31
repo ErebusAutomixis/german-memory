@@ -47,3 +47,8 @@ To update: `git pull origin dev`, restart `python web/server.py` (the additive t
 The Calendar tab now includes a left **Task inbox**. Add unscheduled tasks there and drag them onto any day. Drag a scheduled card onto another day to reschedule it; drag it back into **Unscheduled** to return it to the inbox. The sidebar also shows pending lesson tasks as draggable suggestions: dropping one creates a dated planning copy, **not** a completed lesson activity or scored checkpoint. Tasks and planned minutes persist locally in a separate `study_backlog` table and the existing `calendar_tasks` table. No historical lessons or weekly assignments are silently synthesized.
 
 Mouse/trackpad drag-and-drop is supported. Touch accessibility and keyboard-based date assignment require further work. Existing direct scheduling and task status controls remain available.
+
+
+## Import verified Day 6 results
+
+After `python web/import_history.py --apply` and `python web/import_recent_progress.py --apply`, preview `python web/import_day6.py` and then execute `python web/import_day6.py --apply`. The importer backs up local SQLite and records Day 6 G6 5/5 practice, R6 5/5 pass, W6 4/5 after repair pass, and learner-reported listening/Anki/pronunciation completion. It never treats listening with subtitles or spoken repetitions without recorded audio as an independent scored checkpoint. It does not mark suggested vocabulary as learned. The local app advances to Day 7 only after importing Day 6. The GitHub push alone does not update your local database.
